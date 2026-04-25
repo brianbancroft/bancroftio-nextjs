@@ -17,19 +17,16 @@ export default function Home(props) {
 
       <main className="max-w-prose px-2 mx-auto grid grid-cols-3 gap-1">
         {posts.map((post) => (
-          <Link
-            href={`/photos/${post.slug}`}
-            key={`${post.frontMatter.title}-${post.frontMatter.date}`}
-          >
+          <Link href={`/photos/${post.slug}`} key={post.slug}>
             <a className="">
-              <div className="relative w-full aspect-square">
-                <Image
-                  src={`/${post.frontMatter.file}`}
-                  alt={post.frontMatter.title}
-                  layout="fill"
-                  objectFit="cover"
-                />
-              </div>
+              <Image
+                src={`/${post.frontMatter.file}`}
+                alt={post.frontMatter.title}
+                width={400}
+                height={400}
+                layout="responsive"
+                objectFit="cover"
+              />
             </a>
           </Link>
         ))}

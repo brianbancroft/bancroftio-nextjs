@@ -55,14 +55,14 @@ function SnippetsPage(props) {
                   {type === "project" ? <ProjectIcon /> : <SampleIcon />}
                 </div>
 
-                <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
-                  <Image
-                    src={image}
-                    alt={title}
-                    layout="fill"
-                    objectFit="cover"
-                  />
-                </div>
+                <Image
+                  src={image}
+                  alt={title}
+                  width={800}
+                  height={500}
+                  layout="responsive"
+                  objectFit="cover"
+                />
                 <figcaption className="pl-1">{title}</figcaption>
               </figure>
             </a>
