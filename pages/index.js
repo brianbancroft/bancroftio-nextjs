@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 
 import { getAllPostsByFrontMatter } from "../lib/getAllPostsByFrontmatter";
+import GlobeWatermark from "../components/GlobeWatermark";
 
 export default function Home(props) {
   const { posts } = props;
@@ -14,6 +15,7 @@ export default function Home(props) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
+      <GlobeWatermark />
       <main className="px-2 mb-4 mt-4 md:mt-1">
         <ul>
           {posts.map((post) => (
