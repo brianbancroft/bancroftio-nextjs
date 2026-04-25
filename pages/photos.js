@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import Image from "next/image";
 
 import { getAllPostsByFrontMatter } from "../lib/getAllPostsByFrontmatter";
 
@@ -21,13 +22,12 @@ export default function Home(props) {
             key={`${post.frontMatter.title}-${post.frontMatter.date}`}
           >
             <a className="">
-              <div className="">
-                <img
+              <div className="relative w-full aspect-square">
+                <Image
                   src={`/${post.frontMatter.file}`}
-                  width="200"
-                  height="200"
                   alt={post.frontMatter.title}
-                  layout="intrinsic"
+                  layout="fill"
+                  objectFit="cover"
                 />
               </div>
             </a>

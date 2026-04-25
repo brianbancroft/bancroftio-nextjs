@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getAllPostsByFrontMatter } from "../lib/getAllPostsByFrontmatter";
 
 const SampleIcon = () => (
@@ -54,11 +55,14 @@ function SnippetsPage(props) {
                   {type === "project" ? <ProjectIcon /> : <SampleIcon />}
                 </div>
 
-                {/* next/image does not support ssg well */}
-                <img // eslint-disable-line
-                  src={image}
-                  className="w-full"
-                />
+                <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
+                  <Image
+                    src={image}
+                    alt={title}
+                    layout="fill"
+                    objectFit="cover"
+                  />
+                </div>
                 <figcaption className="pl-1">{title}</figcaption>
               </figure>
             </a>

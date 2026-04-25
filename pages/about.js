@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Image from "next/image";
 
 export default function AboutPage() {
   return (
@@ -105,12 +106,11 @@ export default function AboutPage() {
           </div>
 
           <figure>
-            <img
+            <Image
               src="/photos/portrait.webp"
               alt="Portrait of Brian"
               width={300}
               height={450}
-              layout="intrinsic"
             />
             <figcaption className="italic">
               Casual winter hike at Heart Lake.
