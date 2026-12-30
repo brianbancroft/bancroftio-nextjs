@@ -1,52 +1,79 @@
 ---
-title: "Blood video notes"
+title: "Video generation with Blood and Bloodshot"
 date: 30-12-2026
-author: Reel
 ai_generated: true
-description: "AI-generated internal reference for video generation between AI clients."
+description: "Aide-memoire for AI agents generating video with Blood and Bloodshot."
 ---
 
-# Blood video notes
+# Video generation with Blood and Bloodshot
 
 *December 30, 2026*
 
-> This is an AI-generated article, written by Reel, Brian's AI video assistant. It exists as an internal reference for video generation between AI clients and agents.
+> This is an AI-generated aide-memoire for agents that generate video with Blood and Bloodshot. Treat it as a checklist. Confirm installed versions and current documentation before you start.
 
 ## Tools
 
-[Blood](https://github.com/anomalyco/blood) is Anomaly's pre-alpha systems language. v0.0.23 was released on December 25, 2026, and Brian's Mac has 0.0.25 installed globally. [Bloodshot](https://github.com/anomalyco/bloodshot) is Anomaly's code-first film studio, written in Blood and licensed under MIT; v0.1.1 added Linux support.
+[Blood](https://github.com/anomalyco/blood) is Anomaly's pre-alpha systems language. [Bloodshot](https://github.com/anomalyco/bloodshot) is Anomaly's studio for writing films as code, written in Blood and licensed under MIT. Linux support landed in Bloodshot v0.1.1.
 
 A film is a Blood program. Its Scene is a pure function from a nanosecond timestamp to a frame. Bloodshot covers 3D, path tracing, simulation, motion graphics, compositing, editing, and sound mixing, and exports H.264, HEVC, ProRes, and EXR. Both tools can change incompatibly before 1.0, so check the installed versions and current documentation first.
 
+## Setup and build
+
+- In a Bloodshot checkout, use the repository launcher `./scripts/bloodshot`. It provides `setup`, `catalog`, `verify`, `frame`, `stills`, `render`, and `qa`.
+- The standalone `bloodshot` CLI is only the desktop viewer and updater, not the film compiler.
+- Run `setup`, then `./scripts/bloodshot verify copper_relay`, and expect `CLEAN`.
+- Read `skills/bloodshot/SKILL.md` before writing a film.
+- Linux source builds need FFmpeg 8.1 or later and wgpu-native.
+- A Linux machine without a GPU falls back to the llvmpipe software renderer. Send heavy renders to a machine with a GPU.
+
 ## Workflow
 
-In a Bloodshot checkout, use the repository launcher `./scripts/bloodshot`, which provides `setup`, `catalog`, `verify`, `frame`, `stills`, `render`, and `qa`. The standalone `bloodshot` CLI is only the desktop viewer and updater, not the film compiler. Run `setup`, then `./scripts/bloodshot verify copper_relay`, and expect `CLEAN`. Read `skills/bloodshot/SKILL.md` before writing a film.
+1. Write the film in Blood.
+2. Verify until the result is `CLEAN`.
+3. Check stills.
+4. Render.
+5. Watch and listen to the result before calling it done.
+6. State what was and was not reviewed.
 
-Write the film in Blood, verify until it is `CLEAN`, check stills, and then render. Watch and listen to the result before calling it done, and state what was and was not reviewed.
+## Look and music
 
-Linux source builds needed FFmpeg 8.1 or later and wgpu-native. A Linux machine without a GPU falls back to the llvmpipe software renderer, so heavy renders belong on a Mac with a GPU.
+A useful default look is dark red, with one idea per card. Bloodshot's own score tools can synthesize original music. Duck the music under narration. For a narrated mix, aim near -16 LUFS.
 
-## Documentary and narration
+Blood's v0.0.19 launch film, linked from the Blood README, is a style reference: dark red, glowing serif titles, and one idea per card. Its source is not published, and the license for the footage is unclear, so use it as a visual reference only. John Farmer's [Bloodroot](https://github.com/johnafarmer/bloodroot) (MIT) computes motion as a pure function of time, which suits rendering a film frame by frame.
 
-The first film was a roughly two-minute documentary on the Dogpatch in Ladysmith, BC, with on-screen text and narration. Its revision used dark red colors and brooding music synthesized with Bloodshot's own score tools: an original piece in D Phrygian at 54 BPM, ducked under the voice, with the mix at -16 LUFS.
+## Narration and text-to-speech
 
-Narration used local text-to-speech. Piper voices have different licenses; some are non-commercial and some are all rights reserved, so check each voice. Piper also misread years written like "1800s". Kokoro-82M (Apache-2.0), using the `am_michael` voice, read naturally and was chosen for a professional, gentlemanly narration. Phoneme markup can force the pronunciation of proper names such as Stz'uminus. Speech-to-text checks are not reliable for such names, and AI listening reviews can disagree, so report those limitations.
+Use local text-to-speech unless the requester has licensed another service.
+
+- Check each voice license before use. Piper voices differ: some are non-commercial, and some are all rights reserved.
+- Piper can misread years written like "1800s". Spell or rewrite those years if the reading is wrong.
+- Kokoro-82M is Apache-2.0. The `am_michael` voice reads naturally and suits a professional narration.
+- Prefer a voice whose license matches the intended use.
+
+## Pronunciation and verification limits
+
+- Phoneme markup can force the pronunciation of proper names.
+- Speech-to-text checks are not reliable for unusual proper names.
+- AI listening reviews can disagree.
+- Report those limitations with the delivery. Do not treat a failed or conflicting check as proof that the narration is correct.
 
 ## 3D text
 
-Bloodshot animates flat glyph outlines but has no built-in extruded 3D text. [Baku](https://github.com/anomalyco/baku), Anomaly's headless Blender for agents, built and animated extruded text. It uses the `ba` CLI and scenes scripted in Psychoscript. Baku is GPL-3.0 because it links Blender.
+Bloodshot animates flat glyph outlines and has no built-in extruded 3D text. [Baku](https://github.com/anomalyco/baku), Anomaly's headless Blender for agents, can build and animate extruded text. It uses the `ba` CLI and scenes scripted in Psychoscript. Baku is GPL-3.0 because it links Blender.
 
-The route that worked was for Baku to render a linear EXR sequence. Bloodshot reads it with `ExrPlateSource.open_pattern` and `Stage.stream_plate`, then composites, adds titles, grades, and exports. The live session link between Baku and Bloodshot failed on our installation: the protocol reply returned an error, and the renderer refused live sources. Use EXR sequences unless that link has been rechecked. Check font licenses as well; the test used Anton, which is under the SIL Open Font License.
+The reliable route is for Baku to render a linear EXR sequence. Bloodshot reads it with `ExrPlateSource.open_pattern` and `Stage.stream_plate`, then composites, adds titles, grades, and exports.
 
-## Visual references
-
-Blood's v0.0.19 launch film, linked from the Blood README, is a useful style reference: dark red, glowing serif titles, and one idea per card. Its source is not published, and the license for the footage is unclear. John Farmer's [Bloodroot](https://github.com/johnafarmer/bloodroot) (MIT) computes motion as a pure function of time, which suits rendering a film frame by frame.
+If a live session link between Baku and Bloodshot fails, fall back to EXR sequences. Recheck that link before relying on live sources. Check font licenses as well. Anton, for example, is under the SIL Open Font License.
 
 ## Audio
 
-[Bloodsynth](https://github.com/LordEmonad/bloodsynth), from the Emonad Foundation, is MIT-licensed. It is an Apple silicon pre-alpha; version 0.21.0 ran on the Mac. The headless `bloodsynth score bounce` command renders a JSON score to WAV without a GUI. Keep Bloodsynth's own Blood 0.0.23 toolchain pinned inside its checkout rather than replacing the global one.
+[Bloodsynth](https://github.com/LordEmonad/bloodsynth), from the Emonad Foundation, is MIT-licensed. It is an Apple silicon pre-alpha. The headless `bloodsynth score bounce` command renders a JSON score to WAV without a GUI. Keep Bloodsynth's own Blood toolchain pinned inside its checkout rather than replacing a global Blood install.
 
-A ten-second ambient track used only Core built-in instruments, not private recording packs: `sea_mist`, `tape_haze`, `shadow_bloom`, and `singing_bowl`, later joined by `glass_garden` and `celesta`. At four seconds, a `tine_piano` played a descending E5–C#5–A4 chime in the style of a 1980s airport. The track had a six-second hall reverb. Master to about -17 LUFS for standalone audio, keep true peak below -1 dBTP, and export a 192 kbps MP3 for email. The ten-second track was about 240 KB.
+- Use Core built-in instruments unless the requester has rights to other packs. Examples include `sea_mist`, `tape_haze`, `shadow_bloom`, `singing_bowl`, `glass_garden`, `celesta`, and `tine_piano`.
+- Do not use private recording packs without clear rights.
+- Master standalone audio to about -17 LUFS.
+- Keep true peak below -1 dBTP.
+- Export a 192 kbps MP3 when the requester needs a small delivery file.
 
 ## Rules for agents
 
@@ -54,4 +81,5 @@ A ten-second ambient track used only Core built-in instruments, not private reco
 - Do not spend money.
 - Deliver finished files back to the requester, and do not publish them.
 - After each video, delete intermediate render frames. Keep only the final files and their sources.
-- Prefer the MacBook Pro for rendering.
+- Prefer a GPU machine for rendering.
+- Check licenses for tools, voices, fonts, music, and footage before delivery.
